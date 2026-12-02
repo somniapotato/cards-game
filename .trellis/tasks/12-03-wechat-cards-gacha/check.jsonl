@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/12-03-wechat-cards-gacha/research/original-site-notes.md", "reason": "核对实现未抄袭原站素材/数据/文案,玩法框架一致"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "检查 core 零引擎依赖、wx 调用只在 platform 层等分层约束"}

@@ -1,0 +1,19 @@
+# Cocos Creator 生成目录
+library/
+temp/
+local/
+build/
+profiles/
+native/
+
+# Node
+node_modules/
+
+# 系统文件
+.DS_Store
+
+# 本地私有配置
+.claude/settings.local.json
+
+# Pi 平台本地记忆(内嵌 git 仓库)
+.pi/self-learning-memory/
