@@ -9,11 +9,11 @@ import { createLabel, createUINode } from '../widgets/ui';
 
 const DIM_LABEL_KEYS: Record<keyof SixDimensions, I18nKey> = {
     appearance: 'dim.appearance',
-    economy: 'dim.economy',
-    background: 'dim.background',
+    assets: 'dim.assets',
+    income: 'dim.income',
+    education: 'dim.education',
     personality: 'dim.personality',
-    life: 'dim.life',
-    emotion: 'dim.emotion',
+    family: 'dim.family',
 };
 
 function axisPoint(index: number, radius: number): { x: number; y: number } {

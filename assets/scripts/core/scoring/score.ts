@@ -11,29 +11,29 @@ export function rarityRank(r: Rarity): number {
     return RARITY_ORDER.indexOf(r);
 }
 
-/** 六个评价维度,各 0-100 */
+/** 六个评价维度,各 0-100(2026-12-03 甲方口径:外形/资产/收入/学历/性格/家庭背景) */
 export interface SixDimensions {
-    /** 外在:颜值/身高 */
+    /** 外形:颜值/身高 */
     appearance: number;
-    /** 经济:收入/房车 */
-    economy: number;
-    /** 背景:学历/职业/家庭 */
-    background: number;
-    /** 性格:标签/爱好 */
+    /** 资产:房/车/存款 */
+    assets: number;
+    /** 收入:收入水平 */
+    income: number;
+    /** 学历:学历层次(博士>硕士>本科>大专>高中) */
+    education: number;
+    /** 性格:性格标签/爱好(生活/情感类标签的加减分也挂在此类近义维度) */
     personality: number;
-    /** 生活:作息/烟酒/做饭 */
-    life: number;
-    /** 情感:恋爱史/婚史 */
-    emotion: number;
+    /** 家庭背景:家庭条件 */
+    family: number;
 }
 
 export const DIMENSION_KEYS: readonly (keyof SixDimensions)[] = [
     'appearance',
-    'economy',
-    'background',
+    'assets',
+    'income',
+    'education',
     'personality',
-    'life',
-    'emotion',
+    'family',
 ];
 
 /** 稀有度阈值:综合分 >= 阈值即达到该档(从高档往低档判定) */

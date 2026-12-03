@@ -53,12 +53,12 @@ const zhCN = {
     'attr.house.car': '无房有车',
     'attr.house.none': '无房无车',
 
-    'dim.appearance': '外在',
-    'dim.economy': '经济',
-    'dim.background': '背景',
+    'dim.appearance': '外形',
+    'dim.assets': '资产',
+    'dim.income': '收入',
+    'dim.education': '学历',
     'dim.personality': '性格',
-    'dim.life': '生活',
-    'dim.emotion': '情感',
+    'dim.family': '家庭背景',
 
     'collection.title': '图鉴',
     'collection.count': '共 {count} 张',

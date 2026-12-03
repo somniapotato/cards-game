@@ -23,6 +23,7 @@ describe('generator: 确定性', () => {
     });
 
     it('genVersion 记录在卡片上,不支持的版本抛错', () => {
+        expect(GEN_VERSION).toBe(2);
         expect(generatePerson(42).genVersion).toBe(GEN_VERSION);
         expect(() => generatePerson(42, GEN_VERSION + 1)).toThrow();
     });
@@ -59,6 +60,33 @@ describe('generator: 属性范围与相关性', () => {
                 expect(phdOccupations.has(p.occupationId)).toBe(true);
             }
         }
+    });
+
+    it('生活/情感标签保留在人物数据与文案素材中,但不作为六维维度参与评分', () => {
+        // 六维 key 为新口径,旧维度 key 已移除
+        for (const legacy of ['economy', 'background', 'life', 'emotion']) {
+            expect(DIMENSION_KEYS).not.toContain(legacy);
+        }
+        for (let seed = 1; seed <= 200; seed++) {
+            const p = generatePerson(seed);
+            // 生活/情感标签照常生成,供卡面/详情展示与文案使用
+            expect(p.lifeTags.length).toBeGreaterThanOrEqual(2);
+            expect(p.emotionTags.length).toBeGreaterThanOrEqual(1);
+            // 六维分只含新口径六个 key
+            expect(Object.keys(p.dimensions).sort()).toEqual([...DIMENSION_KEYS].sort());
+        }
+    });
+
+    it('学历维度按学历层次单调映射(博士>硕士>本科>大专>高中)', () => {
+        const byEdu = new Map<string, number>();
+        for (let seed = 1; seed <= 3000; seed++) {
+            const p = generatePerson(seed);
+            if (!byEdu.has(p.education)) byEdu.set(p.education, p.dimensions.education);
+        }
+        expect(byEdu.get('phd')).toBeGreaterThan(byEdu.get('master')!);
+        expect(byEdu.get('master')).toBeGreaterThan(byEdu.get('bachelor')!);
+        expect(byEdu.get('bachelor')).toBeGreaterThan(byEdu.get('college')!);
+        expect(byEdu.get('college')).toBeGreaterThan(byEdu.get('high')!);
     });
 });
 

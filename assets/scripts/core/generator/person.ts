@@ -18,6 +18,7 @@ import {
     LIFE_TAGS,
     PERSONALITY_TAGS,
     type Tag,
+    type TagDimension,
 } from '../data/tags';
 import { FLAVOR_TEMPLATES, renderFlavor } from '../data/templates';
 import {
@@ -112,18 +113,32 @@ export function generatePerson(seed: number, genVersion: number = GEN_VERSION): 
     const emotionTags = sampleN(rng, EMOTION_TAGS, randInt(rng, 1, 2));
     const hobbies = sampleN(rng, HOBBIES, randInt(rng, 2, 3));
 
-    // 7. 六维分
+    // 7. 六维分(2026-12-03 甲方口径:外形/资产/收入/学历/性格/家庭背景)
+    // 标签(含生活/情感类展示标签)按各自挂载维度汇总加减分
+    const allTags: Tag[] = [familyTag, ...personalityTags, ...lifeTags, ...emotionTags];
+    const tagDelta = (dim: TagDimension): number =>
+        sumDeltas(allTags.filter((tag) => tag.dimension === dim));
+
+    const logIncome = Math.log(annualIncome + 1);
     const dimensions: SixDimensions = {
-        appearance: round1(clampScore(0.65 * faceScore + 0.35 * heightScore)),
-        economy: round1(
-            clampScore(20 + 17 * Math.log(annualIncome + 1) + (hasHouse ? 12 : 0) + (hasCar ? 6 : 0)),
+        // 外形:颜值/身高为主,运动类标签微调
+        appearance: round1(
+            clampScore(0.65 * faceScore + 0.35 * heightScore + tagDelta('appearance')),
         ),
-        background: round1(
-            clampScore(0.5 * eduConfig.backgroundScore + 0.5 * occupation.prestige + familyTag.delta),
+        // 资产:房/车/存款(存款由收入水平派生)
+        assets: round1(
+            clampScore(
+                5 + (hasHouse ? 28 : 0) + (hasCar ? 14 : 0) + 10 * logIncome + tagDelta('assets'),
+            ),
         ),
-        personality: round1(clampScore(50 + sumDeltas(personalityTags) + hobbies.length * 1.5)),
-        life: round1(clampScore(50 + sumDeltas(lifeTags))),
-        emotion: round1(clampScore(55 + sumDeltas(emotionTags))),
+        // 收入:收入水平(对数刻度,收入越高边际递减)
+        income: round1(clampScore(15 + 16 * logIncome)),
+        // 学历:学历层次映射(博士>硕士>本科>大专>高中)
+        education: round1(clampScore(eduConfig.educationScore)),
+        // 性格:性格标签 + 生活/情感近义标签 + 爱好加成
+        personality: round1(clampScore(50 + tagDelta('personality') + hobbies.length * 1.5)),
+        // 家庭背景:家庭条件(家庭标签 + 持家/婚史等近义标签)
+        family: round1(clampScore(48 + tagDelta('family'))),
     };
 
     // 8. 综合分与稀有度
