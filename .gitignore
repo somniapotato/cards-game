@@ -17,3 +17,7 @@ node_modules/
 
 # Pi 平台本地记忆(内嵌 git 仓库)
 .pi/self-learning-memory/
+
+# 微信小游戏 devtools / workbuddy 本地构建状态
+.wbapp_*.genie
+.workbuddy/

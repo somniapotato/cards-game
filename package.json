@@ -1,20 +1,20 @@
 {
-    "name": "qianyi-tiaoyi",
-    "uuid": "f0a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b5c",
-    "version": "1.0.0",
-    "private": true,
-    "creator": {
-        "version": "3.8.5"
-    },
-    "description": "《千亿挑一》— 相亲题材抽卡收集微信小游戏(Cocos Creator 3.8 + TypeScript)",
-    "scripts": {
-        "test": "vitest run",
-        "simulate": "tsx scripts/simulate.ts"
-    },
-    "devDependencies": {
-        "@types/node": "^26.6.11",
-        "tsx": "^4.19.2",
-        "typescript": "^5.6.3",
-        "vitest": "^2.1.8"
-    }
+  "name": "qianyi-tiaoyi",
+  "uuid": "f0a1b2c3-d4e5-4f6a-8b9c-0d1e2f3a4b5c",
+  "version": "1.0.0",
+  "private": true,
+  "creator": {
+    "version": "3.8.8"
+  },
+  "description": "《千亿挑一》— 相亲题材抽卡收集微信小游戏(Cocos Creator 3.8 + TypeScript)",
+  "scripts": {
+    "test": "vitest run",
+    "simulate": "tsx scripts/simulate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
 }
